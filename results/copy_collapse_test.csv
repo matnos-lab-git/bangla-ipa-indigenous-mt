@@ -1,0 +1,17 @@
+language,run,chosen_step,passes_over_data,dev_chrfpp_at_chosen,test_sent_n,test_sent_copied,copy_rate,train_rows,share_targets_with_several_prompts,share_prompts_with_several_targets
+dhakaiya_urdu,w4_byt5s_sep_dhakaiya_urdu,750,14.4,46.92,79,1,0.013,1666,0.028,0.028
+assamese,w2_byt5s_assamese,1050,21.4,35.75,79,1,0.013,1568,0.092,0.006
+garo_abeng,w4_byt5s_sep_garo_abeng,1250,23.5,36.94,79,5,0.063,1699,0.056,0.006
+dhakaiya_urdu,w2_byt5s_dhakaiya_urdu,1350,25.9,47.04,79,1,0.013,1666,0.028,0.028
+marma,w2_byt5s_marma,2850,29.3,23.6,79,3,0.038,3117,0.086,0.988
+marma,w4_byt5s_sep_marma,3500,35.9,24.47,79,3,0.038,3117,0.086,0.988
+garo_abeng,w2_byt5s_garo_abeng,1950,36.7,41.92,79,1,0.013,1699,0.056,0.006
+garo_attong,w4_byt5s_sep_garo_attong,2000,37.5,38.64,79,2,0.025,1707,0.045,0.005
+garo_megum,w2_byt5s_garo_megum,2550,47.4,28.0,74,5,0.068,1721,0.044,0.026
+kokborok_tripura,w2_byt5s_kokborok_tripura,2400,49.0,23.36,79,3,0.038,1567,0.038,0.006
+assamese,w4_byt5s_sep_assamese,2500,51.0,34.7,79,2,0.025,1568,0.092,0.006
+santali,w4_byt5s_sep_santali,2500,51.2,34.21,78,4,0.051,1564,0.074,0.005
+santali,w2_byt5s_santali,2550,52.2,37.85,78,1,0.013,1564,0.074,0.005
+garo_attong,w2_byt5s_garo_attong,3000,56.2,17.8,79,78,0.987,1707,0.045,0.005
+kokborok_tripura,w4_byt5s_sep_kokborok_tripura,5000,102.1,19.15,79,72,0.911,1567,0.038,0.006
+garo_megum,w4_byt5s_sep_garo_megum,7000,130.2,21.76,74,73,0.986,1721,0.044,0.026

@@ -1,0 +1,48 @@
+{
+ "_comment": "Week 6, home PC: learning curve. The shared ByT5-small model (same settings as w3_byt5s_multi, seed 1) trained on 25%, 50% and 75% of the training data. Subsets are nested (25 inside 50 inside 75), drawn by Bangla prompt within each language and item type (seed 420). Dev and test are the full sets. About 10-12 hours on the RTX 4060.",
+ "defaults": {
+  "model": "google/byt5-small",
+  "data": "data/splits",
+  "directions": "bn2ipa",
+  "kinds": "sent,dict",
+  "precision": "bf16",
+  "ckpt_minutes": 15,
+  "optimizer": "adafactor",
+  "lr": 0.001,
+  "warmup_steps": 500,
+  "max_steps": 60000,
+  "patience": 4,
+  "batch_size": 4,
+  "grad_accum": 8,
+  "eval_batch_size": 32
+ },
+ "eval": {
+  "num_beams": 4
+ },
+ "runs": [
+  {
+   "name": "w6_byt5s_multi_lc25",
+   "_why": "learning curve: 25% of training prompts",
+   "langs": "all",
+   "seed": 1,
+   "eval_every": 1000,
+   "data": "data/splits_lc25"
+  },
+  {
+   "name": "w6_byt5s_multi_lc50",
+   "_why": "learning curve: 50% of training prompts",
+   "langs": "all",
+   "seed": 1,
+   "eval_every": 1000,
+   "data": "data/splits_lc50"
+  },
+  {
+   "name": "w6_byt5s_multi_lc75",
+   "_why": "learning curve: 75% of training prompts",
+   "langs": "all",
+   "seed": 1,
+   "eval_every": 1000,
+   "data": "data/splits_lc75"
+  }
+ ]
+}

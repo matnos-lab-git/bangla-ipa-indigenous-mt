@@ -1,0 +1,255 @@
+\begin{thebibliography}{32}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Aharoni et~al.(2019)Aharoni, Johnson, and Firat}]{aharoni2019}
+Roee Aharoni, Melvin Johnson, and Orhan Firat. 2019.
+\newblock \href {https://doi.org/10.18653/v1/n19-1388} {Massively multilingual
+  neural machine translation}.
+\newblock In \emph{Proceedings of the 2019 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies, Volume 1 (Long and Short Papers)}, pages 3874--3884.
+
+\bibitem[{Chakma et~al.(2026)Chakma, Chakma, Hasan, Khisa, Tripura, and
+  Shahriyar}]{chakma2026}
+Aunabil Chakma, Aditya Chakma, Masum Hasan, Soham Khisa, Chumui Tripura, and
+  Rifat Shahriyar. 2026.
+\newblock \href {https://doi.org/10.18653/2026.wmt-main.5} {Chakmanmt: Machine
+  translation for a low-resource and endangered language via transliteration}.
+\newblock In \emph{Proceedings of the Eleventh Conference on Machine
+  Translation}, pages 64--81.
+
+\bibitem[{Dankers et~al.(2023)Dankers, Titov, and Hupkes}]{dankers2023}
+Verna Dankers, Ivan Titov, and Dieuwke Hupkes. 2023.
+\newblock \href {https://doi.org/10.18653/v1/2023.emnlp-main.518} {Memorisation
+  cartography: Mapping out the memorisation-generalisation continuum in neural
+  machine translation}.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing}, pages 8323--8343.
+
+\bibitem[{Dettmers et~al.(2023)Dettmers, Pagnoni, Holtzman, and
+  Zettlemoyer}]{dettmers2023}
+Tim Dettmers, Artidoro Pagnoni, Ari Holtzman, and Luke Zettlemoyer. 2023.
+\newblock Qlora: Efficient finetuning of quantized llms.
+\newblock \emph{arXiv preprint arXiv:2305.14314}.
+
+\bibitem[{Edman et~al.(2024)Edman, Sarti, Toral, van Noord, and
+  Bisazza}]{edman2024}
+Lukas Edman, Gabriele Sarti, Antonio Toral, Gertjan van Noord, and Arianna
+  Bisazza. 2024.
+\newblock \href {https://doi.org/10.1162/tacl_a_00651} {Are character-level
+  translations worth the wait? comparing byt5 and mt5 for machine translation}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  pages 392--410.
+
+\bibitem[{Finkelstein et~al.(2026)Finkelstein, Caswell, Domhan, Peter, Juraska,
+  Riley, Deutsch, Kovacs, Dilanni, Cherry, Briakou, Nielsen, Luo, Black,
+  Mullins, Agrawal, Xu, Kats, Jaskiewicz, Freitag, and Vilar}]{finkelstein2026}
+Mara Finkelstein, Isaac Caswell, Tobias Domhan, Jan-Thorsten Peter, Juraj
+  Juraska, Parker Riley, Daniel Deutsch, Geza Kovacs, Cole Dilanni, Colin
+  Cherry, Eleftheria Briakou, Elizabeth Nielsen, Jiaming Luo, Kat Black, Ryan
+  Mullins, Sweta Agrawal, Wenda Xu, Erin Kats, Stephane Jaskiewicz, and 2
+  others. 2026.
+\newblock Translategemma technical report.
+\newblock \emph{arXiv preprint arXiv:2601.09012}.
+
+\bibitem[{Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen}]{hu2022}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen. 2021.
+\newblock Lora: Low-rank adaptation of large language models.
+\newblock \emph{arXiv preprint arXiv:2106.09685}.
+
+\bibitem[{J et~al.(2025)J, Kankanwadi, Mishra, and Paul}]{sivabhavani2025}
+Sivabhavani J, Daneshwari Kankanwadi, Abhinav Mishra, and Biswajit Paul. 2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.wmt-1.101} {Anvita : A
+  multi-pronged approach for enhancing machine translation of extremely
+  low-resource indian languages}.
+\newblock In \emph{Proceedings of the Tenth Conference on Machine Translation},
+  pages 1240--1247.
+
+\bibitem[{Johnson et~al.(2017)Johnson, Schuster, Le, Krikun, Wu, Chen, Thorat,
+  Viégas, Wattenberg, Corrado, Hughes, and Dean}]{johnson2017}
+Melvin Johnson, Mike Schuster, Quoc~V. Le, Maxim Krikun, Yonghui Wu, Zhifeng
+  Chen, Nikhil Thorat, Fernanda Viégas, Martin Wattenberg, Greg Corrado,
+  Macduff Hughes, and Jeffrey Dean. 2017.
+\newblock \href {https://doi.org/10.1162/tacl_a_00065} {Google’s multilingual
+  neural machine translation system: Enabling zero-shot translation}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  pages 339--351.
+
+\bibitem[{Khandaker et~al.(2024)Khandaker, Raha, Paul, and
+  Muhammad}]{khandaker2024}
+Md. Arafat~Alam Khandaker, Ziyan~Shirin Raha, Bidyarthi Paul, and Tashreef
+  Muhammad. 2024.
+\newblock \href {https://doi.org/10.1109/iccit64611.2024.11022371} {Bridging
+  dialects: Translating standard bangla to regional variants using neural
+  models}.
+\newblock In \emph{2024 27th International Conference on Computer and
+  Information Technology (ICCIT)}, pages 885--890.
+
+\bibitem[{Koehn(2004)}]{koehn2004}
+Philipp Koehn. 2004.
+\newblock Statistical significance tests for machine translation evaluation.
+\newblock In \emph{Proceedings of the 2004 Conference on Empirical Methods in
+  Natural Language Processing}, pages 388--395.
+
+\bibitem[{Kumar et~al.(2025)Kumar, Singh, and Ekbal}]{kumar2025}
+Deepak Kumar, Kshetrimayum~Boynao Singh, and Asif Ekbal. 2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.wmt-1.97} {Tackling
+  low-resource nmt with instruction-tuned llama: A study on kokborok and bodo}.
+\newblock In \emph{Proceedings of the Tenth Conference on Machine Translation},
+  pages 1215--1221.
+
+\bibitem[{Mahi et~al.(2025)Mahi, Khan, Anik, Noori, Mahmud, and
+  Mojumdar}]{mahi2025}
+Mehraj~Hossain Mahi, Anzir~Rahman Khan, Mobashsher~Hasan Anik, Sheak
+  Rashed~Haider Noori, Arif Mahmud, and Mayen~Uddin Mojumdar. 2025.
+\newblock \href {https://doi.org/10.1016/j.dib.2025.111745} {Meld: A
+  multilingual ethnic dataset of chakma, garo, and marma in bengali script with
+  english and standard bengali translation}.
+\newblock \emph{Data in Brief}, page 111745.
+
+\bibitem[{Mortensen et~al.(2016)Mortensen, Littell, Bharadwaj, Goyal, Dyer, and
+  Levin}]{mortensen2016}
+David~R. Mortensen, Patrick Littell, Akash Bharadwaj, Kartik Goyal, Chris Dyer,
+  and Lori Levin. 2016.
+\newblock {PanPhon}: A resource for mapping {IPA} segments to articulatory
+  feature vectors.
+\newblock In \emph{Proceedings of COLING 2016, the 26th International
+  Conference on Computational Linguistics: Technical Papers}, pages 3475--3484.
+
+\bibitem[{Neubig and Hu(2018)}]{neubig2018}
+Graham Neubig and Junjie Hu. 2018.
+\newblock \href {https://doi.org/10.18653/v1/d18-1103} {Rapid adaptation of
+  neural machine translation to new languages}.
+\newblock In \emph{Proceedings of the 2018 Conference on Empirical Methods in
+  Natural Language Processing}, pages 875--880.
+
+\bibitem[{{NLLB Team} et~al.(2024){NLLB Team}, Costa-juss{\`a}, Cross
+  et~al.}]{nllb2024}
+{NLLB Team}, Marta~R. Costa-juss{\`a}, James Cross, et~al. 2024.
+\newblock \href {https://doi.org/10.1038/s41586-024-07335-x} {Scaling neural
+  machine translation to 200 languages}.
+\newblock \emph{Nature}, pages 841--846.
+
+\bibitem[{Oni and Prama(2025)}]{oni2025}
+Mangsura~Kabir Oni and Tabia~Tanzin Prama. 2025.
+\newblock Transformer-based low-resource language translation: A study on
+  standard bengali to sylheti.
+\newblock \emph{arXiv preprint arXiv:2510.18898}.
+
+\bibitem[{Pakray et~al.(2024)Pakray, Pal, Vetagiri, Krishna, Maji, Dash,
+  Laitonjam, Sarah, and Manna}]{pakray2024}
+Partha Pakray, Santanu Pal, Advaitha Vetagiri, Reddi Krishna, Arnab~Kumar Maji,
+  Sandeep Dash, Lenin Laitonjam, Lyngdoh Sarah, and Riyanka Manna. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.wmt-1.54} {Findings of wmt
+  2024 shared task on low-resource indic languages translation}.
+\newblock In \emph{Proceedings of the Ninth Conference on Machine Translation},
+  pages 654--668.
+
+\bibitem[{Popović(2017)}]{popovic2017}
+Maja Popović. 2017.
+\newblock \href {https://doi.org/10.18653/v1/W17-4770} {chrf++: words helping
+  character n-grams}.
+\newblock In \emph{Proceedings of the Second Conference on Machine
+  Translation}, pages 612--618.
+
+\bibitem[{Post(2018)}]{post2018}
+Matt Post. 2018.
+\newblock \href {https://doi.org/10.18653/v1/W18-6319} {A call for clarity in
+  reporting bleu scores}.
+\newblock In \emph{Proceedings of the Third Conference on Machine Translation:
+  Research Papers}, pages 186--191.
+
+\bibitem[{Rahman et~al.(2025)Rahman, Bhuiyan, and Masum}]{rahman2025}
+Md.~Abdur Rahman, Md. Tofael~Ahmed Bhuiyan, and Abdul Kadar~Muhammad Masum.
+  2025.
+\newblock \href {https://doi.org/10.18653/v1/2025.banglalp-1.21} {Chakmabridge:
+  A five-way parallel corpus for navigating the script divide in an endangered
+  language}.
+\newblock In \emph{Proceedings of the Second Workshop on Bangla Language
+  Processing (BLP-2025)}, pages 259--265.
+
+\bibitem[{Rashid(2026)}]{rashid2026}
+Mohammad Mamun~Or Rashid. 2026.
+\newblock Oral to web: Digitizing 'zero resource'languages of bangladesh.
+\newblock \emph{arXiv preprint arXiv:2603.05272}.
+
+\bibitem[{Raunak and Menezes(2022)}]{raunak2022}
+Vikas Raunak and Arul Menezes. 2022.
+\newblock \href {https://doi.org/10.18653/v1/2022.findings-emnlp.378} {Finding
+  memo: Extractive memorization in constrained sequence generation tasks}.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2022}, pages 5153--5162.
+
+\bibitem[{Raunak et~al.(2021)Raunak, Menezes, and Junczys-Dowmunt}]{raunak2021}
+Vikas Raunak, Arul Menezes, and Marcin Junczys-Dowmunt. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.naacl-main.92} {The curious
+  case of hallucinations in neural machine translation}.
+\newblock In \emph{Proceedings of the 2021 Conference of the North American
+  Chapter of the Association for Computational Linguistics: Human Language
+  Technologies}, pages 1172--1183.
+
+\bibitem[{Sami et~al.(2026)Sami, Sumit, Hossain, and Sadeque}]{sami2026}
+K.~M.~Jubair Sami, Dipto Sumit, Ariyan Hossain, and Farig Sadeque. 2026.
+\newblock \href {https://doi.org/10.18653/2026.emnlp-main.9} {Benchmarking
+  bengali dialectal bias: A multi-stage framework integrating rag-based
+  translation and human-augmented rlaif}.
+\newblock In \emph{Proceedings of the 2026 Conference on Empirical Methods in
+  Natural Language Processing}, pages 218--233.
+
+\bibitem[{Shazeer and Stern(2018)}]{shazeer2018}
+Noam Shazeer and Mitchell Stern. 2018.
+\newblock Adafactor: Adaptive learning rates with sublinear memory cost.
+\newblock \emph{arXiv preprint arXiv:1804.04235}.
+
+\bibitem[{Singh et~al.(2025)Singh, Ekbal, and Pakray}]{singh2025}
+Kshetrimayum~Boynao Singh, Asif Ekbal, and Partha Pakray. 2025.
+\newblock \href {https://aclanthology.org/2025.mmloso-1.9/} {Evaluating
+  {I}ndic{T}rans2 and {B}y{T}5 for {E}nglish--{S}antali machine translation
+  using the {O}l {C}hiki script}.
+\newblock In \emph{Proceedings of the 1st Workshop on Multimodal Models for
+  Low-Resource Contexts and Social Impact (MMLoSo 2025)}.
+
+\bibitem[{Thillainathan et~al.(2025)Thillainathan, Yuan, Lee, Jayasena, and
+  Ranathunga}]{thillainathan2025}
+Sarubi Thillainathan, Songchen Yuan, En-Shiun~Annie Lee, Sanath Jayasena, and
+  Surangika Ranathunga. 2025.
+\newblock Beyond vanilla fine-tuning: Leveraging multistage, multilingual, and
+  domain-specific methods for low-resource machine translation.
+\newblock \emph{arXiv preprint arXiv:2503.22582}.
+
+\bibitem[{Ullah et~al.(2026)Ullah, Islam, Ahmed, and Nath}]{ullah2026}
+Rakib Ullah, Md.~Ruhul Islam, Tanbir Ahmed, and Nayan~Kumar Nath. 2026.
+\newblock Unified multi-dialectal neural machine translation for bangla using
+  the dwadash benchmark corpus.
+\newblock \emph{arXiv preprint arXiv:2608.12018}.
+
+\bibitem[{Wang et~al.(2020)Wang, Lipton, and Tsvetkov}]{wang2020}
+Zirui Wang, Zachary~C. Lipton, and Yulia Tsvetkov. 2020.
+\newblock \href {https://doi.org/10.18653/v1/2020.emnlp-main.359} {On negative
+  interference in multilingual models: Findings and a meta-learning treatment}.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP)}, pages 4438--4450.
+
+\bibitem[{Wei et~al.(2024)Wei, Jiawei, Li, Wu, Guo, Wei, Rao, Li, Luo, Shang,
+  Yang, Xie, and Yang}]{wei2024}
+Bin Wei, Zheng Jiawei, Zongyao Li, Zhanglin Wu, Jiaxin Guo, Daimeng Wei,
+  Zhiqiang Rao, Shaojun Li, Yuanchang Luo, Hengchao Shang, Jinlong Yang, Yuhao
+  Xie, and Hao Yang. 2024.
+\newblock \href {https://doi.org/10.18653/v1/2024.wmt-1.69} {Machine
+  translation advancements of low-resource indian languages by transfer
+  learning}.
+\newblock In \emph{Proceedings of the Ninth Conference on Machine Translation},
+  pages 775--780.
+
+\bibitem[{Xue et~al.(2022)Xue, Barua, Constant, Al-Rfou, Narang, Kale, Roberts,
+  and Raffel}]{xue2022}
+Linting Xue, Aditya Barua, Noah Constant, Rami Al-Rfou, Sharan Narang, Mihir
+  Kale, Adam Roberts, and Colin Raffel. 2022.
+\newblock \href {https://doi.org/10.1162/tacl_a_00461} {Byt5: Towards a
+  token-free future with pre-trained byte-to-byte models}.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  pages 291--306.
+
+\end{thebibliography}

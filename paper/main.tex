@@ -1,0 +1,277 @@
+% !TEX program = xelatex
+% Compile with XeLaTeX (or LuaLaTeX), then BibTeX. pdfLaTeX will not work: the IPA and Bangla text need fontspec.
+\documentclass[11pt]{article}
+\usepackage[preprint]{acl}
+\usepackage{microtype}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+% FreeSerif (GNU FreeFont, GPL with font exception) is bundled in fonts/ so that the IPA and Bangla glyphs are found on any machine.
+\newfontfamily\ipafont{FreeSerif.ttf}[Path=fonts/]
+\newcommand{\ipa}[1]{{\ipafont #1}}
+\usepackage{iftex}
+\ifLuaTeX\newfontfamily\bnfont{FreeSerif.ttf}[Path=fonts/,Script=Bengali,Renderer=HarfBuzz]\else\newfontfamily\bnfont{FreeSerif.ttf}[Path=fonts/,Script=Bengali]\fi
+\newcommand{\bn}[1]{{\bnfont #1}}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt}
+
+\title{What Can a Small Elicited Corpus Teach a Translation Model?\\An Empirical Study of Bangla-to-IPA Translation for Eight\\Low-Resource Languages of Bangladesh}
+\author{Abdullah Al Mazid Zomader \\
+  Department of Computer Science and Engineering \\
+  BRAC University, Dhaka, Bangladesh \\
+  \texttt{abdullah.almazid.zomader@g.bracu.ac.bd}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bangladesh is home to more than forty languages besides Bangla, spoken mostly by indigenous and minority communities. Many have no standard writing system, little written text, and no machine translation. A newly released corpus offers, for the first time, Bangla translations into many of them, transcribed in the International Phonetic Alphabet (IPA), but with fewer than 2,000 pairs per language. We ask what such data can and cannot teach a translation model. We train byte-level, multilingual and LLM-based systems from Bangla into eight of these languages, and compare them with random output, retrieval of the most similar training example, and prompted LLMs. The trained models do learn: the best reaches 36.4 chrF++, against 8.5 for random output, 22.2 for retrieval and 26.5 for a 14B LLM prompted with similar examples. One model shared by all eight languages is essential, because separate models in three languages answer 45--58\% of new sentences with a memorised training sentence. Yet no system produces usable translations. On genuine single words, the best model is exactly right only 9\% of the time, because 71\% of the answer words never occur in the training data; it does far better on the verb forms that the elicitation template repeats. We conclude that the bottleneck is the breadth of vocabulary that is collected, not the model, and we give concrete recommendations for future data collection.
+\end{abstract}
+
+\section{Introduction}
+
+Bangladesh has more than forty languages besides Bangla, and machine translation (MT) covers almost none of them. A recent national project recorded 42 of these varieties by asking speakers to translate the same Bangla words and sentences, and transcribed every answer in IPA \citep{rashid2026}. This gives, for the first time, parallel data from Bangla into languages such as Garo, Kokborok, Marma and Santali, and its authors name translation models as future work. The data are small, however: fewer than 2,000 pairs per language, most of them single words or short phrases.
+
+This paper asks a simple question with a practical answer: \emph{what can a translation model learn from data like this, and what can it not?} We train systems of three kinds from Bangla into eight languages, and we hold them against three kinds of baseline that need no training at all (Figure~\ref{fig:overview}). We ask four research questions:
+\begin{itemize}[leftmargin=2.6em,labelwidth=2.2em,align=left]
+\item[\textbf{RQ1}] Do trained models learn more than random output, retrieval of the nearest training example, or a prompted large language model (LLM)?
+\item[\textbf{RQ2}] The corpus is multi-way parallel: every language answers the same Bangla prompts. Does one shared model beat separate per-language models, and why?
+\item[\textbf{RQ3}] Which kind of model adapts best to an output script that no pretrained vocabulary contains: byte-level, massively multilingual, or a translation-tuned LLM?
+\item[\textbf{RQ4}] Where do the models fail, and is the cause the model or the data?
+\end{itemize}
+
+The trained models do learn (RQ1): the best is 28 chrF++ points above random output, 14 above retrieval, and 10 above a 14B LLM prompted with the eight most similar training pairs. Sharing is essential (RQ2): separate models in three languages fall back on answering new sentences with memorised training sentences, and one shared model prevents this. Byte-level and multilingual models perform about equally; a fine-tuned translation LLM trails (RQ3). But the results are a negative one for practical use (RQ4). On genuine single words the best model is exactly right only 9\% of the time, because 71\% of the answer words never appear in training, and no model can produce a word it has never seen. The models do well mainly on the verb forms and phrases that the elicitation template repeats.
+
+We report this negative result because it is useful. It tells the many teams now collecting data for low-resource languages what a corpus of this size and design can support, and what to collect next. Our contributions are: (1) the first translation experiments from Bangla into these eight languages, with strong baselines; (2) direct evidence that, on multi-way parallel data, separate models fail through extractive memorisation and shared models do not; (3) a diagnosis of why translation remains unusable, separating vocabulary coverage from model quality; and (4) recommendations for collecting the next round of data.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_overview.png}
+\caption{Study design. Every system is trained or prompted on the same split and tested on the same 1,649 held-out items (Bangla prompts never seen in training), then diagnosed with the same measures.}
+\label{fig:overview}
+\end{figure*}
+
+\section{Related work}
+
+\paragraph{Translation for Bangladesh's other languages.}
+Translation between standard Bangla and its regional dialects, such as Chittagonian, Barisali and Mymensingh, works within Bangla script, first with one model per dialect \citep{khandaker2024} and recently with one model for eleven dialects \citep{ullah2026}. These are varieties of Bangla itself, not the indigenous languages we study; fine-tuned models beat prompted commercial LLMs on Sylheti by a wide margin \citep{oni2025}. These studies agree that producing the non-standard variety is harder than reading it. The only Bangla-source MT for an indigenous language of Bangladesh that we found is for Chakma, which is not among our eight: ChakmaNMT reaches about 31 chrF from Bangla into Chakma after mapping Chakma script into Bangla letters \citep{chakma2026}, and ChakmaBridge trains on 564 sentences \citep{rahman2025} from a small Chakma, Garo and Marma corpus \citep{mahi2025}.
+
+\paragraph{Neighbouring languages in India.}
+Kokborok, Assamese and Santali have been studied with English as the other language. Kokborok and Bodo tracks of a WMT 2024 shared task were cancelled for lack of data \citep{pakray2024}. With 2,269 English--Kokborok pairs, the best 2025 system reached 18.6 chrF into Kokborok \citep{sivabhavani2025} and a LoRA-tuned LLaMA-3 reached 5.6 \citep{kumar2025}. Into Santali, IndicTrans2 beat a small, briefly trained ByT5 \citep{singh2025}. Related-language data are widely added \citep{wei2024,sivabhavani2025}, but never compared with a same-budget single-language model. These English-centric scores are not comparable with ours.
+
+\paragraph{Sharing and memorisation.}
+In very low-resource settings, the evidence for sharing is mixed: many-to-many training was usually worse than bilingual training for Sinhala, Tamil and English \citep{thillainathan2025}, and dissimilar languages can interfere \citep{wang2020}. Adding a related language prevents overfitting when adapting to a new one \citep{neubig2018}. On multi-way parallel TED data, \citet{aharoni2019} saw many-to-one models overfit and attributed it to memorising the repeated sentences. Memorisation in MT is concentrated where data repeat \citep{dankers2023}; repeated, noisy targets make models emit copies of training references \citep{raunak2021}; and a model that outputs a training translation for a partly matching input shows extractive memorisation, found in about 0.25\% of checked training samples of a large English--German system \citep{raunak2022}. We measure it at test time, per language, and link it to the benefit of sharing.
+
+\paragraph{Models and metrics for unseen scripts.}
+Byte-level ByT5 \citep{xue2022} needs no vocabulary for a new script and beats its subword counterpart most clearly when data are small \citep{edman2024}. NLLB-200 \citep{nllb2024} and TranslateGemma \citep{finkelstein2026} are strong subword systems that have never seen our languages in IPA. String metrics agree only moderately with human judges on non-standard Bangla varieties \citep{sami2026}, and Chakma experts agreed with each other at 4.5 BLEU but 38.8 chrF \citep{chakma2026}. We use chrF++ \citep{popovic2017} as \citet{edman2024} did for byte-level versus subword comparisons, and add a sound-aware score based on PanPhon \citep{mortensen2016}.
+
+\section{Data}
+
+\paragraph{Corpus.}
+The Multilingual Cloud Corpus \citep{rashid2026} contains 85,792 entries in 42 varieties, elicited from one template of 475 words, 887 sentences and 862 conversation prompts. Each entry has a Bangla prompt, an English translation and an IPA transcription by trained linguists. The template contains full verb tables (``I say'', ``we two say'', ``I said''), so many targets differ only in a suffix.
+
+\paragraph{Languages.}
+We use eight varieties from three families (Table~\ref{tab:data}). Six are far from Bangla: three Garo dialects and Kokborok (Bodo--Garo branch of Tibeto-Burman), Marma (a Burmese variety) and Santali (Munda branch of Austroasiatic). Two are Indo-Aryan like Bangla: Assamese and Dhakaiya Urdu. Marma has twice as many pairs because the corpus records a northern and a southern variety for the same prompts; we keep both under one language tag, and Section~\ref{sec:errors} shows how much they differ. About 60\% of items are \emph{dictionary items}: single words and short phrases, many of them verb forms from the template's verb tables. Of the 1,023 dictionary items in the test set, only 323 are a single Bangla word.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Language & Family & Train & Test \\
+\midrule
+Assamese & Indo-Aryan & 1,568 & 203 \\
+Dhakaiya Urdu & Indo-Aryan & 1,666 & 202 \\
+Garo Abeng & Tibeto-Burman & 1,699 & 213 \\
+Garo Attong & Tibeto-Burman & 1,707 & 212 \\
+Garo Migam & Tibeto-Burman & 1,721 & 211 \\
+Kokborok & Tibeto-Burman & 1,567 & 203 \\
+Marma (2 varieties) & Tibeto-Burman & 3,117 & 203 \\
+Santali & Austroasiatic & 1,564 & 202 \\
+\midrule
+Total & & 14,609 & 1,649 \\
+\bottomrule
+\end{tabular}
+\caption{Bangla--IPA pairs per language. Development: 1,578 pairs (954 words, 624 sentences). Test: 1,023 words, 626 sentences.}
+\label{tab:data}
+\end{table}
+
+\paragraph{Splits without leakage.}
+A random split would leak: the Bangla side of a test item would appear in training through another language. We split by Bangla text, so a prompt and all its translations fall into exactly one of train, development and test. Only 1 of 1,649 test references also occurs as a training target. When a prompt has several answers, all are kept as references and each output is scored against the closest one.
+
+\section{Systems and evaluation}
+
+\paragraph{Baselines without training.}
+\emph{Random output} answers each test item with a random training answer of the same language and item type (mean of five draws). \emph{Retrieval} answers with the training answer whose Bangla prompt is most similar to the test prompt, by character n-gram overlap; it shows how far simple look-up goes. \emph{Prompted LLMs} ask Qwen2.5-7B and 14B Instruct (4-bit) to translate each item into the named language in IPA, either with the instruction alone (zero-shot) or with the eight most similar training pairs of that language in the prompt (few-shot). The LLMs have no internet access, so they cannot look up the corpus.
+
+\paragraph{Shared, separate and Garo-only models.}
+A \emph{shared} model is trained on all eight languages, with a target-language tag in front of the Bangla input \citep{johnson2017}. A \emph{separate} model sees one language. A \emph{Garo-only} model sees the three Garo dialects. All three use identical settings, and the comparison is run with ByT5-small and three seeds.
+
+\paragraph{Model families.}
+We fine-tune ByT5 small, base and large \citep{xue2022}, which read and write raw bytes and need no changes for IPA. We fine-tune NLLB-200 600M and 1.3B \citep{nllb2024}. NLLB's tokenizer applies Unicode normalisation, which silently altered 44\% of our IPA targets (for example, turning modifier letters into plain letters); we map each affected IPA symbol to an unused stand-in character before training and back after decoding. We fine-tune TranslateGemma 4B with LoRA \citep{hu2022} and 12B with 4-bit QLoRA \citep{dettmers2023}. All fine-tuned systems except the separate models are shared models trained on Bangla to IPA.
+
+\paragraph{Training.}
+ByT5-small: Adafactor \citep{shazeer2018}, learning rate $10^{-3}$, effective batch 32. ByT5-base $3\times10^{-4}$, ByT5-large $10^{-4}$ (bf16, batch 8 $\times$ 4 accumulation), NLLB $5\times10^{-5}$. Training stops when development chrF++ has not improved for four evaluations; the best checkpoint is kept and decoded with beam search (4 beams). ByT5-small (all variants) and ByT5-large use three seeds; other systems one. Small and base models were trained on an RTX 4060 (8 GB), larger models and the LLM baselines on an RTX 4080 SUPER (16 GB).
+
+\paragraph{Metrics.}
+The main metric is chrF++ \citep{popovic2017} with sacreBLEU \citep{post2018}, against the closest reference. We also report character error rate (CER), exact match, and a phonetic feature error rate (PFER): edit distance over the 24 articulatory features of PanPhon \citep{mortensen2016}, so that writing [o] for [\ipa{ɔ}] costs far less than writing [k]. BLEU is low for all systems (1--12) because whole IPA words rarely match, and we omit it. Differences are tested with paired bootstrap resampling \citep{koehn2004}, 2,000 resamples.
+
+\section{Do the Models Learn Anything?}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & chrF++ & Words & Sent. & CER$\downarrow$ & Exact \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{No training}} \\
+Random answer & 8.5 & 6.5 & 9.9 & 107.3 & 0.0 \\
+Retrieval & 22.2 & 28.6 & 18.2 & 81.7 & 2.0 \\
+Qwen-7B, zero-shot & 5.8 & 5.4 & 6.1 & 89.7 & 0.1 \\
+Qwen-7B, few-shot & 25.1 & 32.6 & 20.4 & 62.3 & 6.7 \\
+Qwen-14B, few-shot & 26.5 & 35.0 & 21.3 & 61.4 & 8.7 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Fine-tuned}} \\
+ByT5-small, separate & 28.8 & 36.7 & 23.7 & 65.3 & 11.0 \\
+ByT5-small & 33.1 & 41.9 & 27.5 & 53.6 & 13.3 \\
+ByT5-base & 35.7 & 43.7 & 30.5 & 49.6 & 13.8 \\
+ByT5-large & \textbf{36.2} & \textbf{44.9} & \textbf{30.8} & \textbf{49.3} & 13.3 \\
+NLLB-200 600M & 35.1 & 44.3 & 29.3 & 50.9 & 13.4 \\
+NLLB-200 1.3B & 35.7 & 44.2 & 30.3 & 50.2 & 12.8 \\
+TranslateGemma 4B & 28.5 & 37.2 & 23.1 & 61.6 & 10.5 \\
+TranslateGemma 12B & 31.6 & 39.9 & 26.3 & 54.1 & 12.0 \\
+\bottomrule
+\end{tabular}
+\caption{Test results, Bangla$\rightarrow$IPA, all eight languages. All fine-tuned rows except the first are shared models. Rows with three seeds (both ByT5-small rows, ByT5-large) give the mean; seed standard deviation is 0.28 (ByT5-small) and 0.19 (ByT5-large). Words, Sent.: chrF++ on dictionary and sentence items. Exact: \% of items exactly matching a reference. Qwen: Qwen2.5 Instruct, 4-bit; few-shot prompts hold the eight most similar training pairs.}
+\label{tab:main}
+\end{table}
+
+Table~\ref{tab:main} answers RQ1. A random training answer of the right language scores 8.5 chrF++, so the trained models' scores are not chance: ByT5-large is about four times higher. Retrieval of the training answer with the most similar Bangla prompt reaches 22.2, with 2.0\% exact matches; the trained models are 14 points higher and exactly right six to seven times as often, so they combine what they learned rather than recall the closest example. A prompted LLM without examples does worse than random output (5.8): it has no knowledge of these languages in IPA. Given the eight most similar training pairs, Qwen2.5-14B reaches 26.5, still about 10 points below the fine-tuned models, as found for prompted LLMs on Sylheti \citep{oni2025} and Kokborok \citep{kumar2025}. The models therefore learn something real from 2,000 pairs; Section~\ref{sec:fail} shows how little that is in practice.
+
+\section{Shared versus Separate Models}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig_sharing.png}
+\caption{Shared versus separate ByT5-small models, same settings, three seeds each. (a) Test chrF++ per language; dots are seeds, ticks are means, crosses are separate runs that failed (collapsed into memorised outputs, or never learned). (b) Share of test sentences answered with a sentence that occurs in that language's training data (and is not the correct answer), pooled over seeds. Where separate models memorise, sharing gains most.}
+\label{fig:sharing}
+\end{figure*}
+
+\paragraph{Sharing wins, but not everywhere.}
+Pooled over all test items, the shared ByT5-small model beats the eight separate models by 4.2, 3.9 and 5.0 chrF++ for seeds 1--3 (33.1 against 28.8 on average; Table~\ref{tab:main}). Figure~\ref{fig:sharing}a shows where the gain comes from. Kokborok gains 11.5 points, Marma 7.2, Garo Migam 5.6, Garo Abeng 4.6, Garo Attong 4.0 and Santali 2.3. The two Indo-Aryan targets gain nothing: Assamese +0.3, Dhakaiya Urdu $-0.6$. For languages that share most of their vocabulary and grammar with Bangla, a separate model already has what it needs.
+
+\paragraph{Separate models answer from memory.}
+Reading the weak separate models' outputs, we found fluent, complete sentences that had nothing to do with the input. Table~\ref{tab:examples} shows a separate Marma model giving the same memorised answer to two unrelated Bangla sentences. We count this extractive memorisation as the share of test sentences whose output exactly matches a training target of the same language and is not the correct answer. Separate models do this for 58.1\% of Garo Migam sentences, 48.5\% of Kokborok and 44.7\% of Marma (three seeds pooled), and for 0.8--3.0\% in the other five languages (Figure~\ref{fig:sharing}b). The shared model's rate is at most 2.3\% in any language; ByT5-large's is 0.8--1.1\% overall, NLLB-1.3B's 2.1\% and TranslateGemma 12B's 1.6\%.
+
+\paragraph{Memorisation often becomes failure.}
+We call a run \emph{failed} when most of its sentence outputs are memorised copies, or when it never learns to translate. Across four training rounds, 8 of 32 separate runs failed (7 collapsed into copies, 1 never learned), against none of the shared and Garo-only runs. Failure is tied to the language: 7 of the 12 runs for Garo Migam, Kokborok and Marma failed, against 1 of 20 for the other five (Fisher's exact test, $p=0.002$). No Kokborok separate run among seeds 1--3 succeeded. Repeated templates do not explain which languages fail: the number of training targets shared by different Bangla prompts, the kind of repetition \citet{raunak2021} link to copying, does not predict the copy rate (Spearman $\rho=-0.12$).
+
+\paragraph{The gain follows the memorisation.}
+Across the eight languages, the gain from sharing and the separate model's memorisation rate are rank-correlated at $\rho\approx0.9$. Sharing is not only a failure guard, however. Leaving out every failed separate run, the shared model is still ahead by 2.8, 1.9 and 1.8 chrF++ for seeds 1--3, and on dictionary items whose answer occurs in the language's own training data it is exactly right 50.2\% of the time against 41.8\% for separate models. A likely explanation is the one \citet{aharoni2019} suggested: a separate model can reduce its training loss by recalling a whole answer for a familiar-looking prompt, while a shared model sees the same Bangla prompt with seven other answers and must attend to the language tag and the content. For Garo, the sister dialects alone provide most of this: a Garo-only model scores 33.1 chrF++ on Garo items, close to the eight-language model's 33.7 and far above separate Garo models (29.0).
+
+\section{Comparing Model Families}
+
+\paragraph{Byte-level and multilingual models are close.}
+Among fine-tuned models, ByT5-large is best at 36.2 chrF++ (seeds 36.4, 36.0, 36.3), NLLB-1.3B second at 35.7 (Table~\ref{tab:main}, Figure~\ref{fig:models}). ByT5-large leads by 0.74, 0.42 and 0.69 points for the three seeds, significant for two ($p=0.017$, $0.03$) but not the third ($p=0.13$), and it leads on six of eight languages. The two are within 0.5 points on PFER. We read this as a near tie that slightly favours the byte-level model, which reached it without the symbol mapping NLLB needed. That mapping matters: without it, NLLB would have trained on corrupted targets for 44\% of the data with no error message. Within ByT5, size helps (small 33.1, base 35.7, large 36.2), with most of the gain from small to base.
+
+\paragraph{The translation LLM trails.}
+TranslateGemma 12B is 4.6 points below ByT5-large and 4.2 below NLLB-1.3B, and below both on every language; the 4B model is 2.9 points below the 12B ($p<0.001$). Its errors differ in kind. It invents more words: 32\% of its output words occur nowhere in the training targets, against 22\% for ByT5-large and NLLB, and only 1.7\% of these invented words are correct (4.3\% for ByT5-large). It also drops more material: deletions are 23\% of its character errors against about 19.5\% for the others. The gap is widest on short sentences (22.5 chrF++ against 29.8 for ByT5-large and 26.5 for NLLB). On long sentences NLLB edges ahead of ByT5-large (30.5 against 30.1). In Table~\ref{tab:examples}, it also carries a Bangla word (\ipa{baba}, ``father'') into the Kokborok output. A pretrained LLM brings strong priors from its 55 trained languages; with 1,600 pairs in an unseen script, those priors seem to pull it toward plausible but invented forms.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_models.png}
+\caption{Test chrF++ per language for four shared systems. ByT5-large: three-seed mean (large dot) and seeds (faint dots); ByT5-small: three-seed mean; NLLB-1.3B and TranslateGemma 12B: one seed.}
+\label{fig:models}
+\end{figure}
+
+\section{Where the Models Fail}
+\label{sec:fail}
+
+\paragraph{Words never seen cannot be produced.}
+Of the reference words in test sentences, 40.6\% never occur in any training target of that language. ByT5-large produces 37.3\% of seen words correctly but only 2.3\% of unseen ones, and every system gets 1--2.6\% of unseen words right. No model can know the Kokborok word for something it has never seen in Kokborok; it can only produce a plausible-sounding guess.
+
+\paragraph{Genuine words are much harder than template phrases.}
+Most dictionary items are short phrases, largely verb forms that the template repeats with small changes (``I say'', ``we two say''). Only 323 are genuine single words such as \bn{ঈগল} (eagle) or \bn{পিঁপড়া} (ant). Figure~\ref{fig:words} shows the difference. All fine-tuned models get 23--26\% of phrases exactly right, but for 71\% of the single words the answer never occurs in the training data, and on those every system, fine-tuned or prompted, is right only 2--4\% of the time. Coverage differs by language, from 12\% of words seen in training for Garo Migam to 46\% for Santali (Figure~\ref{fig:words}b). Overall, ByT5-large gets 9.3\% of single words exactly right; a closer look at 100 random single words found 11--14 exact answers and 5--9 answers one character off for each fine-tuned model family. Word translation, the most basic use of such a system, is therefore not yet possible from this corpus.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_words.png}
+\caption{(a) Exact match on test dictionary items: multi-word phrases (mostly template verb forms) and single words whose answer is seen or never seen in that language's training data. Qwen-14B is prompted with the eight most similar training pairs; the others are fine-tuned. (b) Share of single-word test answers that occur in training, per language.}
+\label{fig:words}
+\end{figure}
+
+\paragraph{More data helps more than a bigger model.}
+We retrained the shared ByT5-small model on nested random subsets of 25, 50 and 75\% of the training pairs (Figure~\ref{fig:curve}). The test score rises from 23.4 to 29.1, 31.0 and 33.1 chrF++: about 4.8 points per doubling, with no sign of levelling off. The share of test-sentence words seen in training rises in step, from 43.2\% to 59.4\%. Every language improves between 50\% and 100\%, from +1.4 (Assamese) to +5.9 (Santali). A four-times larger model (ByT5-small to ByT5-large) adds 3.2 points, less than one doubling of the data. Each subset used one seed, so single points carry about half a point of seed noise.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_curve.png}
+\caption{Learning curve of the shared ByT5-small model. (a) Test chrF++ on 25--100\% of the training pairs (one seed per subset, three at 100\%); dashed: ByT5-large on all data. (b) Share of test-sentence reference words that occur in that subset's training targets.}
+\label{fig:curve}
+\end{figure}
+
+
+\paragraph{The reverse direction is harder still.}
+A shared ByT5-small model trained from IPA back into Bangla reaches 21.4 chrF++ (31.1 on dictionary items, 15.2 on sentences), against 32.7 for the same setup in the forward direction, and a model trained on both directions scores almost the same in each direction as the single-direction models. Unlike Bangla dialect MT, where producing the dialect is harder than reading it \citep{ullah2026}, reading IPA is harder here, probably because many different IPA spellings must map to one Bangla form.
+
+\section{Error Analysis}
+\label{sec:errors}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+ & Bangla (English) & Reference & Separate ByT5-small & Shared ByT5-large & TranslateGemma 12B \\
+\midrule
+Marma & \bn{আমি সেই গাছটা দেখতে এসেছি।} (I have come to see that tree.) & \ipa{ŋã ia̯ apaŋgo kɾepʰo lalɛi̯t͡ʃə} & \ipa{ia̯θuɾoga ɦaŋθa noɾaɾe}$^\ast$ & \ipa{ŋa ia̯t͡ʃa appaŋgo kɾepʰo labaɾe} & \ipa{ŋa ia̯ pʰaŋt͡ʃago k͡ɾɛ̯i̯ likʰaɾe} \\
+Marma & \bn{যেখানে মানুষ সেখানেই ভাষা।} (Where there are people, there is language.) & \ipa{d͡ʒamalu iɛ̯ma t͡ʃagga} & \ipa{ia̯θuɾoga ɦaŋθa noɾaɾe}$^\ast$ & \ipa{d͡ʒamalu ia̯t͡ʃama lu ia̯t͡ʃama basamhuʔ} & \ipa{d͡ʒama luɾo hino bea̯ʔ} \\
+Kokborok & \bn{আচ্ছা বাবা, আমি যাচ্ছি।} (Okay father, I am going.) & \ipa{d̪ɔ pa aŋ t̪ʰaŋka} & \ipa{at͡ʃ a ʈʰik t̪oŋgo}$^\ast$ & \ipa{d̪ɔ pa aŋ t̪ʰaŋd̪oŋ} & \ipa{ɖɔ a baba aŋ t̪ʰaŋ dɔŋ} \\
+Garo Abeng & \bn{তোমাদের} (your, plural) & \ipa{naʔʃɔŋni} & \ipa{naʔsɔŋni} & \ipa{naʔsɔŋni} & \ipa{naʔsɔŋni} \\
+Garo Attong & \bn{পিঁপড়া} (ant) & \ipa{ʃamal} & \ipa{kʰambai̯} & \ipa{samal} & \ipa{damdɨl} \\
+\bottomrule
+\end{tabularx}
+\caption{Example outputs (separate model: seed 3; ByT5-large: seed 1). $^\ast$\,The output is a training sentence of that language, unrelated to the input; the separate Marma model gives the same memorised answer to both Marma inputs. In the last row, the Attong training sentences themselves write ``ant'' as \ipa{samal}; ByT5-large learned the word from them, and the reference spells it differently.}
+\label{tab:examples}
+\end{table*}
+
+\paragraph{Most errors are near misses in sound.}
+On dictionary items, ByT5-large is exactly right 21.5\% of the time, one or two characters off 16.3\%, partly right 24.1\%, and a different word 38\%. Its CER is about 49\% but its PFER only 23\%: most wrong characters are close in sound to the right ones. The most frequent confusions are among the vowels \ipa{ɔ}, \ipa{a} and \ipa{o}, between \ipa{ɛ} and \ipa{a}, and between \ipa{i} and \ipa{a}; errors only in diacritics (length, nasalisation, aspiration) are about 3\% of errors. The Garo Abeng row of Table~\ref{tab:examples} is typical: all systems write \ipa{s} where the reference has \ipa{ʃ}, a distinction several of these languages do not make consistently.
+
+\paragraph{Some ``errors'' are the references.}
+In the last row of Table~\ref{tab:examples}, ByT5-large's \ipa{samal} for ``ant'' is scored as wrong, but it is the spelling used in the Attong training sentences; only the single-word reference writes \ipa{ʃamal}. The corpus reports no agreement between transcribers \citep{rashid2026}, and such variation lowers every score.
+
+\paragraph{Marma is two languages under one name.}
+For 206 test prompts the corpus has two answers, and 198 of these are Marma, most likely one answer from each of its two recorded varieties. The two answers agree with each other at only 16.1 chrF++. On the same items, ByT5-large scores 26.9 against the closer answer. One Bangla prompt with two quite different targets is the kind of training noise that \citet{raunak2021} link to degenerate output, and it helps explain why Marma is the lowest-scoring language for every system and one of the three where separate models collapse. Separate language tags for the two varieties are an obvious next step.
+
+\section{Lessons for Collecting Data}
+
+Our results point to four changes that would make the next round of data far more useful for translation. \textbf{Collect breadth, not paradigms.} The template spends many items on verb tables, which models learn well, and few on distinct everyday words, which they cannot guess; a few thousand distinct concepts per language would do more than any model change. \textbf{Tag varieties separately.} Marma's two varieties share one name but agree at only 16 chrF++. \textbf{Record transcription agreement and conventions.} Inconsistent spelling (\ipa{samal}/\ipa{ʃamal}) penalises correct outputs and blurs evaluation. \textbf{Train one shared model and check for memorised outputs.} Separate models fail silently in exactly the languages that need help most; counting outputs that copy a training answer is a cheap test that scores alone do not replace.
+
+\section{Conclusion}
+
+We trained the first translation systems from Bangla into eight languages of Bangladesh, on fewer than 2,000 elicited Bangla--IPA pairs per language. The models learn real structure: they clearly beat random output, retrieval and prompted LLMs, and a shared model avoids the memorisation that breaks separate models. But they do not yet translate usefully. Genuine words are rarely right, because most of them never occur in the data, and a learning curve that has not levelled off shows that more data, not larger models, is what is missing. We hope this negative result helps the communities and projects building resources for these languages decide what to collect next.
+
+\section*{Limitations}
+
+\paragraph{No human evaluation.} All results are automatic metrics against references, which agree only moderately with human judges for non-standard varieties \citep{sami2026}. A native-speaker or expert judgement might credit some outputs that differ only in transcription.
+
+\paragraph{One corpus and template.} Each language has about 200 test items, elicited from one template with unstandardised spelling and no reported transcriber agreement. Our conclusions concern data of this size and design; they do not show that MT for these languages is impossible.
+
+\paragraph{IPA output.} Speakers do not read IPA, so even correct output would need conversion into Bangla, Latin or native scripts before everyday use.
+
+\section*{Ethics statement}
+
+The languages studied belong to indigenous and minority communities. The data were collected by a national project with speaker participation \citep{rashid2026}; we use them as released and do not redistribute them. MT output in these languages can be wrong in ways non-speakers cannot see, so it should not replace human interpreters in health, legal or government settings.
+
+\par % line numbers stop here (part of the line-number block; delete before submitting)
+\section*{Acknowledgements}
+
+We are deeply grateful to Dr.\ Farig Sadeque and Dr.\ Swakkhar Shatabda of BRAC University for their expert guidance throughout this work. Their advice shaped the research questions and the design of the experiments, and their careful review of the manuscript greatly improved its clarity and rigour. We also thank the speakers, linguists and transcribers who created the Multilingual Cloud Corpus; this work would not exist without their effort to record and preserve the languages of Bangladesh. Finally, we acknowledge the communities who speak these languages, for whom we hope this work is a small step towards better language technology.
+
+\bibliography{references}
+
+\end{document}

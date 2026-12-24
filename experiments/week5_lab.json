@@ -1,0 +1,91 @@
+{
+  "_comment": "Week 5, lab PC (RTX 4080 Super, 16 GB). Bangla -> IPA, one shared model for all 8 languages. (1) TranslateGemma-4B fine-tuned with LoRA: does a translation LLM beat ByT5-large? (2)+(3) two more seeds of ByT5-large, for mean and spread over 3 runs. (4) TranslateGemma-12B with QLoRA (4-bit), lowest priority. run_w5.bat does everything: preflight, the runs in this order, then packs the results.",
+  "defaults": {
+    "data": "data/splits",
+    "directions": "bn2ipa",
+    "precision": "bf16",
+    "ckpt_minutes": 30,
+    "langs": "all",
+    "kinds": "sent,dict",
+    "patience": 4,
+    "length_buckets": true
+  },
+  "eval": {
+    "num_beams": 4
+  },
+  "runs": [
+    {
+      "name": "lab_w5_tgemma4b_lora",
+      "_why": "TranslateGemma 4B (Gemma 3 tuned for translation), LoRA r=16 on all attention and MLP layers of the language model, base weights frozen in bf16",
+      "model": "google/translategemma-4b-it",
+      "seed": 1,
+      "optimizer": "adamw",
+      "lr": 0.0001,
+      "warmup_steps": 100,
+      "grad_ckpt": true,
+      "batch_size": 8,
+      "grad_accum": 4,
+      "max_steps": 4000,
+      "eval_every": 250,
+      "eval_batch_size": 32,
+      "max_src_len": 256,
+      "max_tgt_len": 256,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "eval": {"num_beams": 4, "batch_size": 16}
+    },
+    {
+      "name": "lab_w5_byt5l_lr1e-4_s2",
+      "_why": "ByT5-large, seed 2: identical to lab_w4_byt5l_lr1e-4 except the seed",
+      "model": "google/byt5-large",
+      "seed": 2,
+      "optimizer": "adafactor",
+      "lr": 0.0001,
+      "warmup_steps": 500,
+      "grad_ckpt": true,
+      "batch_size": 8,
+      "grad_accum": 4,
+      "max_steps": 40000,
+      "eval_every": 1000,
+      "eval_batch_size": 64
+    },
+    {
+      "name": "lab_w5_byt5l_lr1e-4_s3",
+      "_why": "ByT5-large, seed 3",
+      "model": "google/byt5-large",
+      "seed": 3,
+      "optimizer": "adafactor",
+      "lr": 0.0001,
+      "warmup_steps": 500,
+      "grad_ckpt": true,
+      "batch_size": 8,
+      "grad_accum": 4,
+      "max_steps": 40000,
+      "eval_every": 1000,
+      "eval_batch_size": 64
+    },
+    {
+      "name": "lab_w5_tgemma12b_qlora",
+      "_why": "TranslateGemma 12B, 4-bit base (QLoRA), LoRA r=16. Smaller batches: the 12B model needs more memory per example",
+      "model": "google/translategemma-12b-it",
+      "quant": "4bit",
+      "seed": 1,
+      "optimizer": "adamw",
+      "lr": 0.0001,
+      "warmup_steps": 100,
+      "grad_ckpt": true,
+      "batch_size": 4,
+      "grad_accum": 8,
+      "max_steps": 4000,
+      "eval_every": 250,
+      "eval_batch_size": 16,
+      "max_src_len": 256,
+      "max_tgt_len": 256,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "eval": {"num_beams": 4, "batch_size": 8}
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "_comment": "Week 3b: reverse direction (IPA -> Bangla), ByT5-small, same settings as w3_byt5s_multi. Start after week3_home.json has finished. 11 Dec: step caps added. The reverse run kept finding tiny new bests (+0.2-0.8 chrF++ per few thousand steps) so patience never ran out; dev has been flat at 24-25 since step 11000 while training loss fell to 0.01.",
+  "defaults": {
+    "data": "data/splits",
+    "directions": "bn2ipa",
+    "precision": "bf16",
+    "ckpt_minutes": 15,
+    "seed": 1,
+    "optimizer": "adafactor",
+    "lr": 0.001,
+    "warmup_steps": 500,
+    "max_steps": 60000,
+    "patience": 4
+  },
+  "eval": {
+    "num_beams": 4
+  },
+  "runs": [
+    {
+      "name": "w3_byt5s_multi_rev",
+      "_why": "separate reverse model: IPA -> Bangla",
+      "model": "google/byt5-small",
+      "langs": "all",
+      "kinds": "sent,dict",
+      "directions": "ipa2bn",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "eval_every": 1000,
+      "eval_batch_size": 32,
+      "max_steps": 20000
+    },
+    {
+      "name": "w3_byt5s_multi_bidir",
+      "_why": "one model, both directions (compare with w3_byt5s_multi and _rev)",
+      "model": "google/byt5-small",
+      "langs": "all",
+      "kinds": "sent,dict",
+      "directions": "bn2ipa,ipa2bn",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "eval_every": 2000,
+      "eval_batch_size": 32,
+      "max_steps": 30000
+    }
+  ]
+}

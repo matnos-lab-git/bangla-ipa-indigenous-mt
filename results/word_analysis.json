@@ -1,0 +1,94 @@
+{
+ "word_exact": {
+  "ByT5-large": {
+   "phrase": [
+    26.4,
+    700
+   ],
+   "word_unseen": [
+    3.1,
+    228
+   ],
+   "word_seen": [
+    24.2,
+    95
+   ]
+  },
+  "NLLB-1.3B": {
+   "phrase": [
+    25.1,
+    700
+   ],
+   "word_unseen": [
+    1.8,
+    228
+   ],
+   "word_seen": [
+    29.5,
+    95
+   ]
+  },
+  "TranslateGemma 12B": {
+   "phrase": [
+    22.7,
+    700
+   ],
+   "word_unseen": [
+    3.5,
+    228
+   ],
+   "word_seen": [
+    30.5,
+    95
+   ]
+  },
+  "Qwen-14B few-shot": {
+   "phrase": [
+    16.9,
+    700
+   ],
+   "word_unseen": [
+    2.2,
+    228
+   ],
+   "word_seen": [
+    18.9,
+    95
+   ]
+  }
+ },
+ "seen_by_lang": {
+  "assamese": [
+   26.8,
+   41
+  ],
+  "dhakaiya_urdu": [
+   25.6,
+   39
+  ],
+  "garo_abeng": [
+   31.7,
+   41
+  ],
+  "garo_attong": [
+   31.6,
+   38
+  ],
+  "garo_megum": [
+   12.2,
+   41
+  ],
+  "kokborok_tripura": [
+   17.1,
+   41
+  ],
+  "marma": [
+   43.9,
+   41
+  ],
+  "santali": [
+   46.3,
+   41
+  ]
+ }
+}

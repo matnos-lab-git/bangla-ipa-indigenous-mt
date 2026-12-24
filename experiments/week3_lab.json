@@ -1,0 +1,59 @@
+{
+  "_comment": "Week 3, lab PC (16 GB GPU). Large models, one shared model for all 8 languages (Bangla -> IPA). Run preflight first: it checks memory and the NLLB tokenizer, and says if a batch size must change. Settings lock when a run starts. 11 Dec: ByT5-large learning rate 1e-3 -> 3e-4.",
+  "defaults": {
+    "data": "data/splits",
+    "directions": "bn2ipa",
+    "precision": "bf16",
+    "ckpt_minutes": 15,
+    "seed": 1,
+    "langs": "all",
+    "kinds": "sent,dict",
+    "max_steps": 60000,
+    "patience": 4,
+    "eval_every": 1000
+  },
+  "eval": {
+    "num_beams": 4
+  },
+  "runs": [
+    {
+      "name": "lab_w3_byt5l_multi",
+      "_why": "ByT5-large (1.2B), byte-level; lr 3e-4 (1e-3 looked too high for ByT5-base at home: dev scores jumped around and base scored below small)",
+      "model": "google/byt5-large",
+      "optimizer": "adafactor",
+      "lr": 0.0003,
+      "warmup_steps": 500,
+      "grad_ckpt": true,
+      "batch_size": 8,
+      "grad_accum": 4,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "lab_w3_nllb600m_multi",
+      "_why": "baseline: NLLB-200 distilled 600M, fine-tuned",
+      "model": "facebook/nllb-200-distilled-600M",
+      "optimizer": "adamw",
+      "lr": 0.0001,
+      "warmup_steps": 500,
+      "batch_size": 16,
+      "grad_accum": 2,
+      "max_src_len": 256,
+      "max_tgt_len": 256,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "lab_w3_nllb1.3b_multi",
+      "_why": "baseline: NLLB-200 1.3B, fine-tuned",
+      "model": "facebook/nllb-200-1.3B",
+      "optimizer": "adafactor",
+      "lr": 0.0001,
+      "warmup_steps": 500,
+      "grad_ckpt": true,
+      "batch_size": 8,
+      "grad_accum": 4,
+      "max_src_len": 256,
+      "max_tgt_len": 256,
+      "eval_batch_size": 32
+    }
+  ]
+}

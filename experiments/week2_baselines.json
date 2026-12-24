@@ -1,0 +1,132 @@
+{
+  "_comment": "Week 2 baselines (Bangla -> IPA). Batch sizes set from check_gpu_fit.py on the RTX 4060: ByT5-small batch 8 x grad_accum 4 = effective 32, no gradient checkpointing (worst case 6.35 GB). Settings are locked once a run starts.",
+  "defaults": {
+    "data": "data/splits",
+    "kinds": "sent,dict",
+    "directions": "bn2ipa",
+    "precision": "bf16",
+    "ckpt_minutes": 15,
+    "seed": 1
+  },
+  "eval": {
+    "num_beams": 4
+  },
+  "runs": [
+    {
+      "name": "w2_scratch_small_all",
+      "model": "scratch-small",
+      "langs": "all",
+      "optimizer": "adamw",
+      "lr": 0.0005,
+      "batch_size": 64,
+      "warmup_steps": 1000,
+      "max_steps": 30000,
+      "eval_every": 1000,
+      "patience": 5
+    },
+    {
+      "name": "w2_byt5s_assamese",
+      "model": "google/byt5-small",
+      "langs": "assamese",
+      "optimizer": "adafactor",
+      "lr": 0.001,
+      "batch_size": 8,
+      "warmup_steps": 100,
+      "max_steps": 3000,
+      "eval_every": 150,
+      "patience": 6,
+      "grad_accum": 4
+    },
+    {
+      "name": "w2_byt5s_dhakaiya_urdu",
+      "model": "google/byt5-small",
+      "langs": "dhakaiya_urdu",
+      "optimizer": "adafactor",
+      "lr": 0.001,
+      "batch_size": 8,
+      "warmup_steps": 100,
+      "max_steps": 3000,
+      "eval_every": 150,
+      "patience": 6,
+      "grad_accum": 4
+    },
+    {
+      "name": "w2_byt5s_garo_abeng",
+      "model": "google/byt5-small",
+      "langs": "garo_abeng",
+      "optimizer": "adafactor",
+      "lr": 0.001,
+      "batch_size": 8,
+      "warmup_steps": 100,
+      "max_steps": 3000,
+      "eval_every": 150,
+      "patience": 6,
+      "grad_accum": 4
+    },
+    {
+      "name": "w2_byt5s_garo_attong",
+      "model": "google/byt5-small",
+      "langs": "garo_attong",
+      "optimizer": "adafactor",
+      "lr": 0.001,
+      "batch_size": 8,
+      "warmup_steps": 100,
+      "max_steps": 3000,
+      "eval_every": 150,
+      "patience": 6,
+      "grad_accum": 4
+    },
+    {
+      "name": "w2_byt5s_garo_megum",
+      "model": "google/byt5-small",
+      "langs": "garo_megum",
+      "optimizer": "adafactor",
+      "lr": 0.001,
+      "batch_size": 8,
+      "warmup_steps": 100,
+      "max_steps": 3000,
+      "eval_every": 150,
+      "patience": 6,
+      "grad_accum": 4
+    },
+    {
+      "name": "w2_byt5s_kokborok_tripura",
+      "model": "google/byt5-small",
+      "langs": "kokborok_tripura",
+      "optimizer": "adafactor",
+      "lr": 0.001,
+      "batch_size": 8,
+      "warmup_steps": 100,
+      "max_steps": 3000,
+      "eval_every": 150,
+      "patience": 6,
+      "grad_accum": 4
+    },
+    {
+      "name": "w2_byt5s_marma",
+      "model": "google/byt5-small",
+      "langs": "marma",
+      "optimizer": "adafactor",
+      "lr": 0.001,
+      "batch_size": 8,
+      "warmup_steps": 100,
+      "max_steps": 3000,
+      "eval_every": 150,
+      "patience": 6,
+      "grad_accum": 4
+    },
+    {
+      "name": "w2_byt5s_santali",
+      "model": "google/byt5-small",
+      "langs": "santali",
+      "optimizer": "adafactor",
+      "lr": 0.001,
+      "batch_size": 8,
+      "warmup_steps": 100,
+      "max_steps": 3000,
+      "eval_every": 150,
+      "patience": 6,
+      "grad_accum": 4
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "_comment": "Week 5, home PC: 2 more seeds of the three ByT5-small setups behind the main finding (shared all-8, separate per language, Garo-only), so every comparison has 3 runs. Same settings as the seed-1 runs; only the seed differs. Seed 2 of everything first, then seed 3. About 18 hours per seed on the RTX 4060.",
+  "defaults": {
+    "model": "google/byt5-small",
+    "data": "data/splits",
+    "directions": "bn2ipa",
+    "kinds": "sent,dict",
+    "precision": "bf16",
+    "ckpt_minutes": 15,
+    "optimizer": "adafactor",
+    "lr": 0.001,
+    "warmup_steps": 500,
+    "max_steps": 60000,
+    "patience": 4,
+    "batch_size": 4,
+    "grad_accum": 8,
+    "eval_batch_size": 32
+  },
+  "eval": {
+    "num_beams": 4
+  },
+  "runs": [
+    {
+      "name": "w5_byt5s_multi_s2",
+      "_why": "seed 2 of w3_byt5s_multi (shared, all 8 languages; final settings 4x8, patience 4)",
+      "langs": "all",
+      "seed": 2,
+      "eval_every": 1000
+    },
+    {
+      "name": "w5_byt5s_sep_assamese_s2",
+      "_why": "seed 2 of w4_byt5s_sep_assamese (separate model, fair rules)",
+      "langs": "assamese",
+      "seed": 2,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_dhakaiya_urdu_s2",
+      "_why": "seed 2 of w4_byt5s_sep_dhakaiya_urdu (separate model, fair rules)",
+      "langs": "dhakaiya_urdu",
+      "seed": 2,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_garo_abeng_s2",
+      "_why": "seed 2 of w4_byt5s_sep_garo_abeng (separate model, fair rules)",
+      "langs": "garo_abeng",
+      "seed": 2,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_garo_attong_s2",
+      "_why": "seed 2 of w4_byt5s_sep_garo_attong (separate model, fair rules)",
+      "langs": "garo_attong",
+      "seed": 2,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_garo_megum_s2",
+      "_why": "seed 2 of w4_byt5s_sep_garo_megum (separate model, fair rules)",
+      "langs": "garo_megum",
+      "seed": 2,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_kokborok_tripura_s2",
+      "_why": "seed 2 of w4_byt5s_sep_kokborok_tripura (separate model, fair rules)",
+      "langs": "kokborok_tripura",
+      "seed": 2,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_marma_s2",
+      "_why": "seed 2 of w4_byt5s_sep_marma (separate model, fair rules)",
+      "langs": "marma",
+      "seed": 2,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_santali_s2",
+      "_why": "seed 2 of w4_byt5s_sep_santali (separate model, fair rules)",
+      "langs": "santali",
+      "seed": 2,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_garo3_s2",
+      "_why": "seed 2 of w3_byt5s_garo3 (Garo dialects only)",
+      "langs": "garo_abeng,garo_attong,garo_megum",
+      "seed": 2,
+      "eval_every": 500
+    },
+    {
+      "name": "w5_byt5s_multi_s3",
+      "_why": "seed 3 of w3_byt5s_multi (shared, all 8 languages; final settings 4x8, patience 4)",
+      "langs": "all",
+      "seed": 3,
+      "eval_every": 1000
+    },
+    {
+      "name": "w5_byt5s_sep_assamese_s3",
+      "_why": "seed 3 of w4_byt5s_sep_assamese (separate model, fair rules)",
+      "langs": "assamese",
+      "seed": 3,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_dhakaiya_urdu_s3",
+      "_why": "seed 3 of w4_byt5s_sep_dhakaiya_urdu (separate model, fair rules)",
+      "langs": "dhakaiya_urdu",
+      "seed": 3,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_garo_abeng_s3",
+      "_why": "seed 3 of w4_byt5s_sep_garo_abeng (separate model, fair rules)",
+      "langs": "garo_abeng",
+      "seed": 3,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_garo_attong_s3",
+      "_why": "seed 3 of w4_byt5s_sep_garo_attong (separate model, fair rules)",
+      "langs": "garo_attong",
+      "seed": 3,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_garo_megum_s3",
+      "_why": "seed 3 of w4_byt5s_sep_garo_megum (separate model, fair rules)",
+      "langs": "garo_megum",
+      "seed": 3,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_kokborok_tripura_s3",
+      "_why": "seed 3 of w4_byt5s_sep_kokborok_tripura (separate model, fair rules)",
+      "langs": "kokborok_tripura",
+      "seed": 3,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_marma_s3",
+      "_why": "seed 3 of w4_byt5s_sep_marma (separate model, fair rules)",
+      "langs": "marma",
+      "seed": 3,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_sep_santali_s3",
+      "_why": "seed 3 of w4_byt5s_sep_santali (separate model, fair rules)",
+      "langs": "santali",
+      "seed": 3,
+      "warmup_steps": 100,
+      "eval_every": 250
+    },
+    {
+      "name": "w5_byt5s_garo3_s3",
+      "_why": "seed 3 of w3_byt5s_garo3 (Garo dialects only)",
+      "langs": "garo_abeng,garo_attong,garo_megum",
+      "seed": 3,
+      "eval_every": 500
+    }
+  ]
+}

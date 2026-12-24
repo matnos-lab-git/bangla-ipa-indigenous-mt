@@ -1,0 +1,60 @@
+{
+  "_comment": "Week 4, lab PC (RTX 4080 Super, 16 GB). One shared model for all 8 languages (Bangla -> IPA). Replaces week3_lab.json (never run). Changes: lower learning rates (as low as the GPU time allows), length buckets (~1.5x faster), NLLB-600M first (shortest run, a finished baseline after the first session). Run preflight first: it checks memory and prints the hours each run can take. Settings lock when a run starts.",
+  "defaults": {
+    "data": "data/splits",
+    "directions": "bn2ipa",
+    "precision": "bf16",
+    "ckpt_minutes": 30,
+    "seed": 1,
+    "langs": "all",
+    "kinds": "sent,dict",
+    "patience": 4,
+    "eval_every": 1000,
+    "eval_batch_size": 64,
+    "length_buckets": true
+  },
+  "eval": {
+    "num_beams": 4
+  },
+  "runs": [
+    {
+      "name": "lab_w4_nllb600m_lr5e-5",
+      "_why": "baseline: NLLB-200 distilled 600M, fine-tuned. lr 5e-5 (was 1e-4): the model must learn 8 new language tags and the stand-in letters without wrecking what it knows",
+      "model": "facebook/nllb-200-distilled-600M",
+      "optimizer": "adamw",
+      "lr": 5e-05,
+      "warmup_steps": 500,
+      "batch_size": 16,
+      "grad_accum": 2,
+      "max_src_len": 256,
+      "max_tgt_len": 256,
+      "max_steps": 30000
+    },
+    {
+      "name": "lab_w4_byt5l_lr1e-4",
+      "_why": "ByT5-large (1.2B), our model family at its largest. lr 1e-4: ByT5-base was unstable at 1e-3 and best at 3e-4; a model twice the size usually wants a lower rate. Half again (5e-5) would need roughly twice the steps: more GPU time than we have before the paper",
+      "model": "google/byt5-large",
+      "optimizer": "adafactor",
+      "lr": 0.0001,
+      "warmup_steps": 500,
+      "grad_ckpt": true,
+      "batch_size": 8,
+      "grad_accum": 4,
+      "max_steps": 40000
+    },
+    {
+      "name": "lab_w4_nllb1.3b_lr5e-5",
+      "_why": "baseline: NLLB-200 1.3B, fine-tuned; lr 5e-5 (was 1e-4), as for NLLB-600M",
+      "model": "facebook/nllb-200-1.3B",
+      "optimizer": "adafactor",
+      "lr": 5e-05,
+      "warmup_steps": 500,
+      "grad_ckpt": true,
+      "batch_size": 8,
+      "grad_accum": 4,
+      "max_src_len": 256,
+      "max_tgt_len": 256,
+      "max_steps": 30000
+    }
+  ]
+}

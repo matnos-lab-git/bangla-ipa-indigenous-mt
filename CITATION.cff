@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite it as below."
+title: "What Can a Small Elicited Corpus Teach a Translation Model? An Empirical Study of Bangla-to-IPA Translation for Eight Low-Resource Languages of Bangladesh"
+authors:
+  - family-names: Zomader
+    given-names: Abdullah Al Mazid
+    affiliation: BRAC University
+year: 2026
+repository-code: "https://github.com/matnos-lab-git/bangla-ipa-indigenous-mt"
+license: MIT

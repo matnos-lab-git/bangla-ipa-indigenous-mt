@@ -1,0 +1,121 @@
+{
+  "_comment": "Week 4, home PC. (1) ByT5-base retried with lr 3e-4 (lr 1e-3 gave jumpy dev scores and base < small). (2) Fair rerun of the 8 separate ByT5-small models with the SAME rules as the shared model (batch 4 x 8, train until dev stops improving with patience 4, output-length limit), so the separate-vs-shared comparison (finding F1) has no confound. Run after week3_reverse.json.",
+  "defaults": {
+    "data": "data/splits",
+    "directions": "bn2ipa",
+    "precision": "bf16",
+    "ckpt_minutes": 15,
+    "seed": 1,
+    "optimizer": "adafactor",
+    "lr": 0.001,
+    "warmup_steps": 500,
+    "max_steps": 60000,
+    "patience": 4,
+    "kinds": "sent,dict"
+  },
+  "eval": {
+    "num_beams": 4
+  },
+  "runs": [
+    {
+      "name": "w4_byt5b_multi_lr3e-4",
+      "_why": "ByT5-base, lower learning rate",
+      "model": "google/byt5-base",
+      "langs": "all",
+      "lr": 0.0003,
+      "grad_ckpt": true,
+      "batch_size": 16,
+      "grad_accum": 2,
+      "eval_every": 1000,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "w4_byt5s_sep_assamese",
+      "_why": "separate model, same rules as w3_byt5s_multi",
+      "model": "google/byt5-small",
+      "langs": "assamese",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "warmup_steps": 100,
+      "eval_every": 250,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "w4_byt5s_sep_dhakaiya_urdu",
+      "_why": "separate model, same rules as w3_byt5s_multi",
+      "model": "google/byt5-small",
+      "langs": "dhakaiya_urdu",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "warmup_steps": 100,
+      "eval_every": 250,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "w4_byt5s_sep_garo_abeng",
+      "_why": "separate model, same rules as w3_byt5s_multi",
+      "model": "google/byt5-small",
+      "langs": "garo_abeng",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "warmup_steps": 100,
+      "eval_every": 250,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "w4_byt5s_sep_garo_attong",
+      "_why": "separate model, same rules as w3_byt5s_multi",
+      "model": "google/byt5-small",
+      "langs": "garo_attong",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "warmup_steps": 100,
+      "eval_every": 250,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "w4_byt5s_sep_garo_megum",
+      "_why": "separate model, same rules as w3_byt5s_multi",
+      "model": "google/byt5-small",
+      "langs": "garo_megum",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "warmup_steps": 100,
+      "eval_every": 250,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "w4_byt5s_sep_kokborok_tripura",
+      "_why": "separate model, same rules as w3_byt5s_multi",
+      "model": "google/byt5-small",
+      "langs": "kokborok_tripura",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "warmup_steps": 100,
+      "eval_every": 250,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "w4_byt5s_sep_marma",
+      "_why": "separate model, same rules as w3_byt5s_multi",
+      "model": "google/byt5-small",
+      "langs": "marma",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "warmup_steps": 100,
+      "eval_every": 250,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "w4_byt5s_sep_santali",
+      "_why": "separate model, same rules as w3_byt5s_multi",
+      "model": "google/byt5-small",
+      "langs": "santali",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "warmup_steps": 100,
+      "eval_every": 250,
+      "eval_batch_size": 32
+    }
+  ]
+}

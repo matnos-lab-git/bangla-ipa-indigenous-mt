@@ -1,0 +1,32 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# data (not redistributed; see data/README.md)
+data/*
+!data/README.md
+!data/SHA256SUMS_splits.txt
+
+# training output
+runs/
+logs/
+*.pt
+*.safetensors
+*.bin
+preds_*.jsonl
+lab_results_*.zip
+
+# never publish
+*DO_NOT_SEND*
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.xdv
+paper/main.pdf

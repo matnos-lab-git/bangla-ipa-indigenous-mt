@@ -1,0 +1,27 @@
+{
+  "_comment": "5-minute test that the setup works on your PC (tiny model, Garo Abeng only).",
+  "defaults": {
+    "data": "data/splits",
+    "kinds": "sent",
+    "directions": "bn2ipa",
+    "precision": "bf16",
+    "ckpt_minutes": 1
+  },
+  "eval": {
+    "num_beams": 1
+  },
+  "runs": [
+    {
+      "name": "smoke_tiny_abeng",
+      "model": "scratch-tiny",
+      "langs": "garo_abeng",
+      "batch_size": 16,
+      "max_steps": 400,
+      "eval_every": 200,
+      "warmup_steps": 50,
+      "optimizer": "adamw",
+      "lr": 0.001,
+      "patience": 50
+    }
+  ]
+}

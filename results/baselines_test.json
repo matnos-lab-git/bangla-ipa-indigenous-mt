@@ -1,0 +1,44 @@
+{
+ "Random training answer": {
+  "chrf": 8.54,
+  "words": 6.54,
+  "sents": 9.94,
+  "cer": 107.31,
+  "exact": 0.0
+ },
+ "Nearest-neighbour retrieval": {
+  "chrf": 22.19,
+  "words": 28.65,
+  "sents": 18.21,
+  "cer": 81.74,
+  "exact": 2.0
+ },
+ "Qwen2.5-7B zero-shot": {
+  "chrf": 5.78,
+  "words": 5.39,
+  "sents": 6.06,
+  "cer": 89.68,
+  "exact": 0.12
+ },
+ "Qwen2.5-7B few-shot": {
+  "chrf": 25.08,
+  "words": 32.57,
+  "sents": 20.44,
+  "cer": 62.33,
+  "exact": 6.73
+ },
+ "Qwen2.5-14B few-shot": {
+  "chrf": 26.53,
+  "words": 34.97,
+  "sents": 21.28,
+  "cer": 61.42,
+  "exact": 8.67
+ },
+ "ByT5-large s1 (check)": {
+  "chrf": 36.41,
+  "words": 44.96,
+  "sents": 31.05,
+  "cer": 49.16,
+  "exact": 13.22
+ }
+}

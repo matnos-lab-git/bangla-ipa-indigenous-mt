@@ -1,0 +1,65 @@
+{
+  "_comment": "Week 3, home PC (RTX 4060, 8 GB). One shared model for all 8 languages (Bangla -> IPA). Trains until the dev score stops improving (patience), not to a fixed cap. Settings lock when a run starts. Run preflight.bat once before the first start. 10 Dec: ByT5-small runs switched to batch 4 x grad_accum 8 (same 32 examples per update; batch 8 used 7.65 of 8 GB and Windows spilled into system RAM, ~4x slower); patience 6 -> 4.",
+  "defaults": {
+    "data": "data/splits",
+    "directions": "bn2ipa",
+    "precision": "bf16",
+    "ckpt_minutes": 15,
+    "seed": 1,
+    "optimizer": "adafactor",
+    "lr": 0.001,
+    "warmup_steps": 500,
+    "max_steps": 60000,
+    "patience": 4
+  },
+  "eval": {
+    "num_beams": 4
+  },
+  "runs": [
+    {
+      "name": "w3_byt5s_multi",
+      "_why": "main: ByT5-small, one model for all languages",
+      "model": "google/byt5-small",
+      "langs": "all",
+      "kinds": "sent,dict",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "eval_every": 1000,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "w3_byt5b_multi",
+      "_why": "main: ByT5-base, one model for all languages",
+      "model": "google/byt5-base",
+      "langs": "all",
+      "kinds": "sent,dict",
+      "grad_ckpt": true,
+      "batch_size": 16,
+      "grad_accum": 2,
+      "eval_every": 1000,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "w3_byt5s_garo3",
+      "_why": "ablation: the three Garo dialects only (do they help each other?)",
+      "model": "google/byt5-small",
+      "langs": "garo_abeng,garo_attong,garo_megum",
+      "kinds": "sent,dict",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "eval_every": 500,
+      "eval_batch_size": 32
+    },
+    {
+      "name": "w3_byt5s_multi_sentonly",
+      "_why": "ablation: without the dictionary data",
+      "model": "google/byt5-small",
+      "langs": "all",
+      "kinds": "sent",
+      "batch_size": 4,
+      "grad_accum": 8,
+      "eval_every": 500,
+      "eval_batch_size": 32
+    }
+  ]
+}
