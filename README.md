@@ -7,7 +7,7 @@
 **Abdullah Al Mazid Zomader** · BRAC University · 2026
 
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1beVxoY3p-lgoqh4tjOgeaolV_S4cKIXU/view?usp=drive_link)
-[![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Models-Hugging%20Face-FFD21E)](https://huggingface.co/big-boy-mazid)
+[![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Models-Hugging%20Face-FFD21E)](https://huggingface.co/collections/big-boy-mazid/bangla-ipa-indigenous-mt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12%20%7C%203.13-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org)
@@ -131,6 +131,8 @@ What the results suggest for the next round of data collection:
 4. **Train one shared model, and check for memorised outputs.** Separate models fail silently in the languages that need help most. Counting outputs that copy a training answer is a cheap test that scores alone don't replace.
 
 ## 🤗 Trained models
+
+All five are in one [Hugging Face collection](https://huggingface.co/collections/big-boy-mazid/bangla-ipa-indigenous-mt).
 
 | Model | Hugging Face |
 |---|---|
