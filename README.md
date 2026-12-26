@@ -101,9 +101,9 @@ Test set, Bangla → IPA, all eight languages, 1,649 items. ↑ higher is better
 | 💬 | Qwen2.5-14B, few-shot | 26.5 | 61.4 | 8.7 |
 | 🧩 | ByT5-small, 8 separate models (pooled) | 28.7 | 64.7 | 11.1 |
 | 🧩 | ByT5-small, one shared model | 32.7 | 54.9 | 13.2 |
-| 🧩 | ByT5-base, one shared model | 35.7 | 49.6 | 13.8 |
+| 🧩 | ByT5-base, one shared model | 35.7 | 49.6 | **13.8** |
 | 🏆 | **ByT5-large, one shared model** | **36.4** | **49.2** | 13.2 |
-| 🌐 | NLLB-200 600M | 35.1 | 50.9 | **13.4** |
+| 🌐 | NLLB-200 600M | 35.1 | 50.9 | 13.4 |
 | 🌐 | NLLB-200 1.3B | 35.7 | 50.2 | 12.8 |
 | 🦙 | TranslateGemma 4B (LoRA) | 28.5 | 61.6 | 10.5 |
 | 🦙 | TranslateGemma 12B (QLoRA) | 31.6 | 54.1 | 12.0 |
