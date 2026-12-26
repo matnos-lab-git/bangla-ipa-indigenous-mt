@@ -16,18 +16,18 @@
 ![Languages](https://img.shields.io/badge/languages-8-7B61FF)
 ![Language families](https://img.shields.io/badge/families-Tibeto--Burman%20%C2%B7%20Austroasiatic%20%C2%B7%20Indo--Aryan-555)
 ![Training pairs](https://img.shields.io/badge/training%20pairs-14%2C609-0A7EA4)
-![Best chrF++](https://img.shields.io/badge/best%20chrF%2B%2B-36.4-C8501E)
+![Best chrF++](https://img.shields.io/badge/best%20chrF%2B%2B-36.2-C8501E)
 ![Power-cut proof](https://img.shields.io/badge/%E2%9A%A1%20training-power--cut%20proof-F4B400)
 [![Stars](https://img.shields.io/github/stars/matnos-lab-git/bangla-ipa-indigenous-mt?style=social)](https://github.com/matnos-lab-git/bangla-ipa-indigenous-mt)
 
 <br>
 
-<img src="figures/results.gif" width="88%" alt="Animated bar chart: test chrF++ of every system. Fine-tuned models (ByT5-large 36.4, NLLB-200 1.3B 35.7, NLLB-200 600M 35.1, ByT5-small 32.7, TranslateGemma 12B 31.6, TranslateGemma 4B 28.5) beat all baselines (Qwen2.5-14B few-shot 26.5, Qwen2.5-7B few-shot 25.1, retrieval 22.2, random 8.5).">
+<img src="figures/results.gif" width="88%" alt="Animated bar chart: test chrF++ of every system. Fine-tuned models (ByT5-large 36.2, NLLB-200 1.3B 35.7, NLLB-200 600M 35.1, ByT5-small 33.1, TranslateGemma 12B 31.6, TranslateGemma 4B 28.5) beat all baselines (Qwen2.5-14B few-shot 26.5, Qwen2.5-7B few-shot 25.1, retrieval 22.2, random 8.5).">
 
 </div>
 
 > [!IMPORTANT]
-> **TL;DR:** With fewer than 2,000 pairs per language, fine-tuned models **do learn**: the best reaches 36.4 chrF++, far above random output (8.5), retrieval (22.2) and a prompted 14B LLM (26.5). But **no system translates usably**: on single words the best model is exactly right only 9% of the time, because **71% of the answer words never appear in the training data**. The bottleneck is the vocabulary the corpus collects, not the model.
+> **TL;DR:** With fewer than 2,000 pairs per language, fine-tuned models **do learn**: the best reaches 36.2 chrF++, far above random output (8.5), retrieval (22.2) and a prompted 14B LLM (26.5). But **no system translates usably**: on single words the best model is exactly right only 9% of the time, because **71% of the answer words never appear in the training data**. The bottleneck is the vocabulary the corpus collects, not the model.
 
 ---
 
@@ -47,17 +47,17 @@ flowchart LR
 
 ## 🌏 The eight languages
 
-| Language | Family | Train pairs | Test items | Best model's chrF++ (ByT5-large) |
+| Language | Family | Train pairs | Test items | Best model's chrF++ (ByT5-large, mean of 3 runs) |
 |---|---|---:|---:|---|
-| Dhakaiya Urdu | Indo-Aryan | 1,666 | 202 | `███████████▏` 46.5 |
-| Garo (A'beng) | Tibeto-Burman | 1,699 | 213 | `██████████▌ ` 44.0 |
-| Santali | Austroasiatic | 1,564 | 202 | `██████████  ` 41.4 |
-| Garo (Atong) | Tibeto-Burman | 1,707 | 212 | `█████████▊  ` 40.4 |
-| Assamese | Indo-Aryan | 1,568 | 203 | `████████▋   ` 36.2 |
-| Garo (Migam) | Tibeto-Burman | 1,721 | 211 | `██████▊     ` 28.0 |
-| Kokborok (Tripura) | Tibeto-Burman | 1,567 | 203 | `██████▌     ` 27.0 |
-| Marma (2 varieties) | Tibeto-Burman | 3,117 | 203 | `██████▍     ` 26.5 |
-| **All eight** | | **14,609** | **1,649** | **36.4** |
+| Dhakaiya Urdu | Indo-Aryan | 1,666 | 202 | `███████████ ` 46.0 |
+| Garo (A'beng) | Tibeto-Burman | 1,699 | 213 | `██████████▍ ` 43.4 |
+| Santali | Austroasiatic | 1,564 | 202 | `██████████  ` 41.8 |
+| Garo (Atong) | Tibeto-Burman | 1,707 | 212 | `█████████▋  ` 40.1 |
+| Assamese | Indo-Aryan | 1,568 | 203 | `████████▊   ` 36.6 |
+| Garo (Migam) | Tibeto-Burman | 1,721 | 211 | `██████▋     ` 27.6 |
+| Kokborok (Tripura) | Tibeto-Burman | 1,567 | 203 | `██████▋     ` 27.5 |
+| Marma (2 varieties) | Tibeto-Burman | 3,117 | 203 | `██████▏     ` 25.5 |
+| **All eight** | | **14,609** | **1,649** | **36.2** |
 
 ## 🔍 Main findings
 
@@ -66,7 +66,7 @@ flowchart LR
 <td width="50%" valign="top">
 
 **✅ The models do learn.**
-Every fine-tuned model beats every baseline. ByT5-large reaches **36.4 chrF++**, against 8.5 for random output, 22.2 for retrieval and 26.5 for Qwen2.5-14B prompted with similar examples.
+Every fine-tuned model beats every baseline. ByT5-large reaches **36.2 chrF++** (mean of three training runs), against 8.5 for random output, 22.2 for retrieval and 26.5 for Qwen2.5-14B prompted with similar examples.
 
 **🤝 One shared model is essential.**
 Separate per-language models in three languages answer **45–58%** of new sentences with a memorised training sentence. One model trained on all eight languages avoids this.
@@ -99,16 +99,16 @@ Test set, Bangla → IPA, all eight languages, 1,649 items. ↑ higher is better
 | 💬 | Qwen2.5-7B, zero-shot | 5.8 | 89.7 | 0.1 |
 | 💬 | Qwen2.5-7B, few-shot | 25.1 | 62.3 | 6.7 |
 | 💬 | Qwen2.5-14B, few-shot | 26.5 | 61.4 | 8.7 |
-| 🧩 | ByT5-small, 8 separate models (pooled) | 28.7 | 64.7 | 11.1 |
-| 🧩 | ByT5-small, one shared model | 32.7 | 54.9 | 13.2 |
+| 🧩 | ByT5-small, 8 separate models (pooled) ³ | 28.8 | 65.3 | 11.0 |
+| 🧩 | ByT5-small, one shared model ³ | 33.1 | 53.6 | 13.3 |
 | 🧩 | ByT5-base, one shared model | 35.7 | 49.6 | **13.8** |
-| 🏆 | **ByT5-large, one shared model** | **36.4** | **49.2** | 13.2 |
+| 🏆 | **ByT5-large, one shared model** ³ | **36.2** | **49.3** | 13.3 |
 | 🌐 | NLLB-200 600M | 35.1 | 50.9 | 13.4 |
 | 🌐 | NLLB-200 1.3B | 35.7 | 50.2 | 12.8 |
 | 🦙 | TranslateGemma 4B (LoRA) | 28.5 | 61.6 | 10.5 |
 | 🦙 | TranslateGemma 12B (QLoRA) | 31.6 | 54.1 | 12.0 |
 
-<sub>🎲🔎💬 baselines without training · 🧩 ByT5 (byte-level) · 🌐 NLLB-200 (multilingual) · 🦙 TranslateGemma (LLM + LoRA)</sub>
+<sub>🎲🔎💬 baselines without training · 🧩 ByT5 (byte-level) · 🌐 NLLB-200 (multilingual) · 🦙 TranslateGemma (LLM + LoRA)<br>³ Mean of three training runs (seed standard deviation 0.28 chrF++ for ByT5-small, 0.19 for ByT5-large); other rows are single runs. The released ByT5-large model is the first run (36.4 chrF++).</sub>
 
 Every number above, per run and per language, is in [`results/`](results): `results.csv` (every run), `rescore_test.csv` (all metrics, including BLEU and PFER), `baselines_test.json`, `word_analysis.json` (single-word analysis), and `results/runs/<run>/` (training settings, best dev score and per-language test scores).
 
